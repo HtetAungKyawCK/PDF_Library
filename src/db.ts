@@ -142,10 +142,38 @@ const DEFAULT_BOOKS: Book[] = [
     rating: 4.7,
     total_reviews: 6,
     created_at: '2026-06-12T00:00:00Z'
+  },
+  {
+    id: 'book-vibe-coding',
+    title: 'Vibe Coding',
+    author: 'AI Studio Builder',
+    description: 'AI Coding Agent နှင့်အတူ စိတ်အပန်းဖြေရင်း ကိုယ်တိုင် ဝဘ်ဆိုက်နှင့် ဆော့ဖ်ဝဲလ်များကို ပျော်ရွှင်စွာ ဖန်တီးတည်ဆောက်နည်း လမ်းညွှန်ချက်။',
+    cover_url: 'https://hcyzorkvqdsurkalyjvs.supabase.co/storage/v1/object/public/Images/vibe%20coding.png',
+    pdf_url: 'https://hcyzorkvqdsurkalyjvs.supabase.co/storage/v1/object/public/pdf%20books/vibe-coding-book.pdf',
+    category: 'နည်းပညာ',
+    price: 0,
+    rent_price: 0,
+    is_for_sale: false,
+    is_for_rent: false,
+    pages: 120,
+    owner_id: 'system',
+    owner_name: 'Library Admin',
+    rating: 5.0,
+    total_reviews: 1,
+    created_at: '2026-07-19T00:00:00Z'
   }
 ];
 
 const DEFAULT_REVIEWS: Review[] = [
+  {
+    id: 'rev-vibe-coding',
+    book_id: 'book-vibe-coding',
+    user_id: 'user-demo',
+    user_name: 'မျိုးမင်းခန့်',
+    rating: 5,
+    comment: 'ဒီစာအုပ်က တကယ်ကို အံ့ဩဖို့ကောင်းပါတယ်။ AI နဲ့ vibe coding လုပ်ပြီး ကိုယ်ပိုင် website တွေကို လွယ်လွယ်ကူကူ ဖန်တီးနိုင်သွားပါပြီ!',
+    created_at: '2026-07-19T02:00:00Z'
+  },
   {
     id: 'rev-1',
     book_id: 'book-1',
@@ -177,12 +205,47 @@ const KEYS = {
 // Ensure localStorage is seeded
 const initLocalStorage = () => {
   if (typeof window === 'undefined') return;
+  
   if (!localStorage.getItem(KEYS.BOOKS)) {
     localStorage.setItem(KEYS.BOOKS, JSON.stringify(DEFAULT_BOOKS));
+  } else {
+    try {
+      const stored = localStorage.getItem(KEYS.BOOKS);
+      if (stored) {
+        const books = JSON.parse(stored) as Book[];
+        if (!books.some(b => b.id === 'book-vibe-coding')) {
+          const vibeBook = DEFAULT_BOOKS.find(b => b.id === 'book-vibe-coding');
+          if (vibeBook) {
+            books.unshift(vibeBook); // Prepend so it appears first!
+            localStorage.setItem(KEYS.BOOKS, JSON.stringify(books));
+          }
+        }
+      }
+    } catch (e) {
+      console.error('Error auto-syncing Vibe Coding book:', e);
+    }
   }
+
   if (!localStorage.getItem(KEYS.REVIEWS)) {
     localStorage.setItem(KEYS.REVIEWS, JSON.stringify(DEFAULT_REVIEWS));
+  } else {
+    try {
+      const stored = localStorage.getItem(KEYS.REVIEWS);
+      if (stored) {
+        const reviews = JSON.parse(stored) as Review[];
+        if (!reviews.some(r => r.id === 'rev-vibe-coding')) {
+          const vibeReview = DEFAULT_REVIEWS.find(r => r.id === 'rev-vibe-coding');
+          if (vibeReview) {
+            reviews.unshift(vibeReview);
+            localStorage.setItem(KEYS.REVIEWS, JSON.stringify(reviews));
+          }
+        }
+      }
+    } catch (e) {
+      console.error('Error auto-syncing Vibe Coding reviews:', e);
+    }
   }
+
   if (!localStorage.getItem(KEYS.TRANSACTIONS)) {
     localStorage.setItem(KEYS.TRANSACTIONS, JSON.stringify([]));
   }
