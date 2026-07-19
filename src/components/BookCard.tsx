@@ -17,11 +17,11 @@ export default function BookCard({ book, onSelect, isOwned, isActiveRent, rentDa
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2 }}
       onClick={() => onSelect(book)}
-      className="group flex flex-col bg-white rounded-2xl border border-gray-100 shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden cursor-pointer"
+      className="group flex flex-col bg-slate-900 rounded-3xl border border-slate-800/80 hover:border-slate-700 hover:shadow-lg hover:shadow-black/40 transition-all duration-300 overflow-hidden cursor-pointer"
       id={`book-card-${book.id}`}
     >
       {/* Cover Image & Badge */}
-      <div className="relative aspect-3/4 bg-gray-50 overflow-hidden">
+      <div className="relative aspect-3/4 bg-slate-950 overflow-hidden border-b border-slate-800/60">
         <img
           src={book.cover_url}
           alt={book.title}
@@ -33,29 +33,29 @@ export default function BookCard({ book, onSelect, isOwned, isActiveRent, rentDa
         {/* State badges (Owned / Rented / Free) */}
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5 z-10">
           {isOwned ? (
-            <span className="flex items-center gap-1 text-[11px] font-bold text-white bg-emerald-600 px-2 py-0.5 rounded-full shadow-xs">
-              <ShoppingBag className="w-3.5 h-3.5" />
+            <span className="flex items-center gap-1 text-[10px] uppercase font-bold text-white bg-indigo-600 px-2.5 py-1 rounded-full shadow-md shadow-indigo-500/20">
+              <ShoppingBag className="w-3 h-3" />
               ဝယ်ယူပြီး
             </span>
           ) : isActiveRent ? (
-            <span className="flex items-center gap-1 text-[11px] font-bold text-white bg-blue-600 px-2 py-0.5 rounded-full shadow-xs">
-              <Calendar className="w-3.5 h-3.5" />
-              ငှားရမ်းထား (ကျန် {rentDaysLeft} ရက်)
+            <span className="flex items-center gap-1 text-[10px] uppercase font-bold text-white bg-indigo-500 px-2.5 py-1 rounded-full shadow-md shadow-indigo-500/20">
+              <Calendar className="w-3 h-3" />
+              ကျန် {rentDaysLeft} ရက်
             </span>
           ) : book.price === 0 && book.rent_price === 0 ? (
-            <span className="text-[11px] font-bold text-white bg-teal-500 px-2 py-0.5 rounded-full shadow-xs">
+            <span className="text-[10px] uppercase font-bold text-white bg-emerald-600 px-2.5 py-1 rounded-full shadow-md shadow-emerald-500/10">
               အခမဲ့ဖတ်ရန်
             </span>
           ) : null}
 
-          <span className="w-fit text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
+          <span className="w-fit text-[10px] font-bold text-indigo-400 bg-indigo-950/60 border border-indigo-900/30 px-2.5 py-1 rounded-full">
             {book.category}
           </span>
         </div>
 
         {/* Floating actions / Page count info on hover */}
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
-          <span className="flex items-center gap-1.5 text-xs font-bold text-white bg-black/60 px-3 py-1.5 rounded-full backdrop-blur-xs">
+        <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 backdrop-blur-xs">
+          <span className="flex items-center gap-1.5 text-xs font-bold text-white bg-indigo-600/90 shadow-lg shadow-indigo-500/20 px-3.5 py-2 rounded-xl">
             <Eye className="w-4 h-4" />
             စာအုပ်အကျဥ်း ကြည့်မည်
           </span>
@@ -63,41 +63,41 @@ export default function BookCard({ book, onSelect, isOwned, isActiveRent, rentDa
       </div>
 
       {/* Book details block */}
-      <div className="p-4 flex flex-col flex-1 min-w-0">
-        <span className="text-xs text-gray-400 font-medium truncate mb-1">
+      <div className="p-5 flex flex-col flex-1 min-w-0">
+        <span className="text-[11px] text-slate-500 font-semibold tracking-wider truncate mb-1">
           {book.author}
         </span>
-        <h4 className="text-sm font-bold text-gray-800 line-clamp-2 leading-snug flex-1 group-hover:text-emerald-700 transition-colors">
+        <h4 className="text-sm font-bold text-slate-100 line-clamp-2 leading-snug flex-1 group-hover:text-indigo-400 transition-colors">
           {book.title}
         </h4>
 
         {/* Rating and Pages */}
-        <div className="flex items-center gap-3 mt-2 pt-2 border-t border-gray-50">
+        <div className="flex items-center gap-3 mt-3 pt-3 border-t border-slate-800">
           <div className="flex items-center gap-1">
-            <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-            <span className="text-xs font-semibold text-gray-600">{book.rating}</span>
-            <span className="text-[10px] text-gray-400">({book.total_reviews})</span>
+            <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+            <span className="text-xs font-bold text-slate-300">{book.rating}</span>
+            <span className="text-[10px] text-slate-500">({book.total_reviews})</span>
           </div>
-          <div className="text-[10px] text-gray-400 font-mono">
+          <div className="text-[10px] text-slate-500 font-mono">
             {book.pages} မျက်နှာ
           </div>
         </div>
 
         {/* Pricing tag */}
-        <div className="mt-3 flex items-baseline justify-between">
+        <div className="mt-4 flex items-baseline justify-between">
           <div className="space-y-0.5">
             {book.is_for_sale && book.price > 0 && (
-              <div className="text-xs text-gray-500">
-                ဝယ်ယူရန်: <span className="font-bold text-emerald-600 font-mono">{book.price.toLocaleString()}</span> ကျပ်
+              <div className="text-[11px] text-slate-400">
+                ဝယ်ယူရန်: <span className="font-extrabold text-indigo-400 font-mono text-xs">{book.price.toLocaleString()}</span> ကျပ်
               </div>
             )}
             {book.is_for_rent && book.rent_price > 0 && (
-              <div className="text-[11px] text-gray-500">
-                ငှားရမ်းရန်: <span className="font-bold text-blue-600 font-mono">{book.rent_price.toLocaleString()}</span> ကျပ်/ရက်
+              <div className="text-[11px] text-slate-400">
+                ငှားရမ်းရန်: <span className="font-extrabold text-indigo-400 font-mono text-xs">{book.rent_price.toLocaleString()}</span> ကျပ်/ရက်
               </div>
             )}
             {book.price === 0 && book.rent_price === 0 && (
-              <div className="text-xs font-bold text-teal-600 font-sans">
+              <div className="text-[11px] font-bold text-emerald-400">
                 အခမဲ့ဖတ်ရှုနိုင်သည်
               </div>
             )}

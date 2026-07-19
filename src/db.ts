@@ -6,12 +6,19 @@ const supabaseUrl = (import.meta as any).env.VITE_SUPABASE_URL;
 const supabaseAnonKey = (import.meta as any).env.VITE_SUPABASE_ANON_KEY;
 
 // Check if actual Supabase configurations are provided (and not placeholders)
-export const isSupabaseConfigured = !!(
-  supabaseUrl && 
-  supabaseUrl !== "https://your-supabase-project.supabase.co" && 
-  supabaseAnonKey &&
-  supabaseAnonKey !== "your-supabase-anon-key"
-);
+export const isSupabaseConfigured = (() => {
+  if (!supabaseUrl || !supabaseAnonKey) return false;
+  if (
+    supabaseUrl === "https://your-supabase-project.supabase.co" || 
+    supabaseAnonKey === "your-supabase-anon-key"
+  ) return false;
+  try {
+    const url = new URL(supabaseUrl);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch (e) {
+    return false;
+  }
+})();
 
 // Initialize Supabase if configured
 export const supabase = isSupabaseConfigured

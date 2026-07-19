@@ -63,33 +63,33 @@ export default function Wallet({ currentUser, onBalanceUpdated }: WalletProps) {
       {/* Wallet Balance card and Top-up Stage (Col-12 -> Col-5) */}
       <div className="md:col-span-5 space-y-6">
         {/* Visa-style Virtual Cash Card */}
-        <div className="relative overflow-hidden bg-linear-to-r from-emerald-600 to-teal-700 text-white p-6 rounded-2xl shadow-xl border border-emerald-500/10">
+        <div className="relative overflow-hidden bg-gradient-to-r from-indigo-600 to-indigo-800 text-white p-6 rounded-3xl shadow-xl shadow-indigo-950/40 border border-indigo-500/20">
           {/* Subtle background ripples */}
           <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-          <div className="absolute right-12 -top-10 w-32 h-32 bg-teal-500/20 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute right-12 -top-10 w-32 h-32 bg-indigo-500/20 rounded-full blur-xl pointer-events-none" />
 
           <div className="relative flex flex-col justify-between h-44">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] text-teal-100 uppercase tracking-widest block font-medium">
+                <span className="text-[10px] text-indigo-200 uppercase tracking-widest block font-bold">
                   Virtual Wallet Balance
                 </span>
-                <span className="text-2xl font-bold font-mono tracking-tight mt-1.5 block">
-                  {currentUser.balance.toLocaleString()} <span className="text-sm font-sans font-normal text-teal-100">ကျပ်</span>
+                <span className="text-2xl font-black font-mono tracking-tight mt-2 block">
+                  {currentUser.balance.toLocaleString()} <span className="text-xs font-sans font-normal text-indigo-200">KS</span>
                 </span>
               </div>
-              <div className="p-2.5 bg-white/10 rounded-xl">
+              <div className="p-3 bg-white/10 rounded-xl">
                 <CreditCard className="w-5 h-5 text-white" />
               </div>
             </div>
 
-            <div className="flex items-end justify-between text-xs">
+            <div className="flex items-end justify-between text-xs pt-4">
               <div>
-                <span className="text-[10px] text-teal-200 block">အကောင့်ပိုင်ရှင်</span>
+                <span className="text-[10px] text-indigo-200 block font-semibold">အကောင့်ပိုင်ရှင်</span>
                 <span className="font-bold tracking-wide mt-1 block">{currentUser.name}</span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-teal-200 block">အကောင့်အမျိုးအစား</span>
+                <span className="text-[10px] text-indigo-200 block font-semibold">အကောင့်အမျိုးအစား</span>
                 <span className="font-bold tracking-wide mt-1 block uppercase">
                   {currentUser.role === 'seller' ? 'စာအုပ်ရောင်းသူ' : 'စာဖတ်သူ'}
                 </span>
@@ -99,26 +99,26 @@ export default function Wallet({ currentUser, onBalanceUpdated }: WalletProps) {
         </div>
 
         {/* Deposit Quick Form */}
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-xs space-y-4">
+        <div className="bg-slate-900 p-6 rounded-3xl border border-slate-800/80 shadow-md space-y-4 text-slate-100">
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-gray-800 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-emerald-600" />
+            <h3 className="text-sm font-bold text-slate-200 flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-indigo-400" />
               သင့်ပိုက်ဆံအိတ်ထဲသို့ ငွေဖြည့်သွင်းမည်
             </h3>
-            <p className="text-[11px] text-gray-400">
+            <p className="text-[11px] text-slate-500">
               * စာအုပ်ဝယ်ယူရန်နှင့် ငှားရန် လိုအပ်သော ငွေကြေးအား စမ်းသပ်မှုအဖြစ် ချက်ချင်းဖြည့်သွင်းနိုင်ပါသည်
             </p>
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 p-2.5 text-xs text-red-700 bg-red-50 rounded-lg">
+            <div className="flex items-center gap-2 p-2.5 text-xs text-red-400 bg-red-950/20 rounded-lg border border-red-900/30">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="flex items-center gap-2 p-2.5 text-xs text-emerald-700 bg-emerald-50 rounded-lg">
+            <div className="flex items-center gap-2 p-2.5 text-xs text-emerald-400 bg-emerald-950/20 rounded-lg border border-emerald-900/30">
               <Check className="w-4 h-4 shrink-0" />
               <span>ငွေအောင်မြင်စွာ ဖြည့်သွင်းပြီးပါပြီ။</span>
             </div>
@@ -131,7 +131,7 @@ export default function Wallet({ currentUser, onBalanceUpdated }: WalletProps) {
                 key={amount}
                 onClick={() => handleDeposit(amount)}
                 disabled={isLoading}
-                className="py-2 px-1 text-center bg-gray-50 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-gray-150 rounded-lg text-xs font-bold transition-all cursor-pointer font-mono"
+                className="py-2 px-1 text-center bg-slate-950 hover:bg-indigo-950/40 hover:text-indigo-400 hover:border-indigo-800/60 border border-slate-800 rounded-lg text-xs font-bold transition-all cursor-pointer font-mono text-slate-300"
                 id={`preset-deposit-${amount}`}
               >
                 +{amount / 1000}K
@@ -145,7 +145,7 @@ export default function Wallet({ currentUser, onBalanceUpdated }: WalletProps) {
               value={depositAmount}
               onChange={(e) => setDepositAmount(e.target.value === '' ? '' : Number(e.target.value))}
               placeholder="အခြားဖြည့်သွင်းလိုသော ပမာဏရိုက်ထည့်ပါ..."
-              className="w-full pr-28 pl-3 py-2 text-xs border border-gray-200 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-hidden"
+              className="w-full pr-28 pl-3 py-2 text-xs bg-slate-950 border border-slate-800 rounded-lg text-slate-200 placeholder-slate-600 focus:outline-hidden focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500"
               id="custom-deposit-input"
             />
             <button
@@ -155,7 +155,7 @@ export default function Wallet({ currentUser, onBalanceUpdated }: WalletProps) {
                 }
               }}
               disabled={isLoading || !depositAmount}
-              className="absolute right-1 top-1 bottom-1 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-md transition-colors cursor-pointer"
+              className="absolute right-1 top-1 bottom-1 px-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-800 text-white text-[11px] font-bold rounded-md transition-colors cursor-pointer"
               id="custom-deposit-submit"
             >
               ငွေဖြည့်မည်
@@ -165,14 +165,14 @@ export default function Wallet({ currentUser, onBalanceUpdated }: WalletProps) {
       </div>
 
       {/* Transaction History ledger list (Col-12 -> Col-7) */}
-      <div className="md:col-span-7 bg-white p-5 rounded-2xl border border-gray-100 shadow-xs">
-        <div className="flex items-center justify-between mb-4 pb-2 border-b border-gray-50">
-          <h3 className="text-sm font-bold text-gray-800">
+      <div className="md:col-span-7 bg-slate-900 p-6 rounded-3xl border border-slate-800/80 shadow-md">
+        <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
+          <h3 className="text-sm font-bold text-slate-200">
             ငွေလွှဲပြောင်းမှု မှတ်တမ်းများ
           </h3>
           <button
             onClick={fetchWalletDetails}
-            className="p-1.5 text-gray-400 hover:text-emerald-600 rounded-full hover:bg-gray-50 transition-all cursor-pointer"
+            className="p-1.5 text-slate-500 hover:text-indigo-400 rounded-full hover:bg-slate-800 transition-all cursor-pointer"
             id="refresh-transactions-btn"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -180,33 +180,33 @@ export default function Wallet({ currentUser, onBalanceUpdated }: WalletProps) {
         </div>
 
         {transactions.length === 0 ? (
-          <div className="text-center py-20 text-gray-400 font-sans space-y-2">
-            <p className="text-xs">ငွေလွှဲပြောင်းမှု မှတ်တမ်းမရှိသေးပါ။</p>
-            <p className="text-[11px] text-gray-400">စာအုပ်များ စတင်ဝယ်ယူ/ငှားရမ်းချိန်တွင် စာရင်းများ ပေါ်လာပါမည်။</p>
+          <div className="text-center py-20 text-slate-500 font-sans space-y-2">
+            <p className="text-xs font-semibold text-slate-400">ငွေလွှဲပြောင်းမှု မှတ်တမ်းမရှိသေးပါ။</p>
+            <p className="text-[11px] text-slate-650">စာအုပ်များ စတင်ဝယ်ယူ/ငှားရမ်းချိန်တွင် စာရင်းများ ပေါ်လာပါမည်။</p>
           </div>
         ) : (
-          <div className="space-y-3.5 divide-y divide-gray-50 max-h-80 overflow-y-auto pr-1">
+          <div className="space-y-3.5 divide-y divide-slate-800 max-h-80 overflow-y-auto pr-1 scrollbar-none">
             {transactions.map((tx) => (
               <div key={tx.id} className="pt-3.5 first:pt-0 flex items-center justify-between text-xs font-sans">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-red-50 text-red-600 rounded-lg">
+                  <div className="p-2 bg-red-950/20 text-red-400 rounded-lg border border-red-900/10">
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-700">
+                    <h4 className="font-bold text-slate-300">
                       {tx.type === 'buy' ? 'စာအုပ်ဝယ်ယူခြင်း' : 'စာအုပ်ငှားရမ်းခြင်း'}
                     </h4>
-                    <p className="text-[10px] text-gray-400 font-medium">
+                    <p className="text-[10px] text-slate-500 font-medium">
                       {getBookTitle(tx.book_id)} {tx.rent_days ? `(${tx.rent_days} ရက်)` : ''}
                     </p>
-                    <span className="text-[9px] text-gray-400 font-mono">
+                    <span className="text-[9px] text-slate-600 font-mono">
                       {new Date(tx.created_at).toLocaleString()}
                     </span>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="font-bold text-red-600 font-mono">
-                    -{tx.amount.toLocaleString()} ကျပ်
+                  <span className="font-bold text-red-400 font-mono">
+                    -{tx.amount.toLocaleString()} KS
                   </span>
                 </div>
               </div>

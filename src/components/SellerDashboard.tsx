@@ -120,110 +120,110 @@ export default function SellerDashboard({ currentUser }: SellerDashboardProps) {
   }, 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-slate-100">
       {/* Overview Analytics Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1 */}
-        <div className="p-5 bg-white rounded-2xl border border-gray-100 shadow-xs flex items-center gap-4">
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+        <div className="p-5 bg-slate-900 rounded-3xl border border-slate-800/80 shadow-md flex items-center gap-4">
+          <div className="p-3 bg-slate-950 text-indigo-400 rounded-xl border border-slate-800/60">
             <DollarSign className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[11px] font-semibold text-gray-400 block uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-slate-500 block uppercase tracking-wider">
               စုစုပေါင်းဝင်ငွေ
             </span>
-            <span className="text-lg font-bold text-gray-800 font-mono">
+            <span className="text-lg font-black text-slate-200 font-mono">
               {totalEarnings.toLocaleString()}
             </span>
-            <span className="text-xs text-gray-500 font-sans ml-1">ကျပ်</span>
+            <span className="text-xs text-slate-400 font-sans ml-1">KS</span>
           </div>
         </div>
 
         {/* Metric 2 */}
-        <div className="p-5 bg-white rounded-2xl border border-gray-100 shadow-xs flex items-center gap-4">
-          <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
+        <div className="p-5 bg-slate-900 rounded-3xl border border-slate-800/80 shadow-md flex items-center gap-4">
+          <div className="p-3 bg-slate-950 text-indigo-400 rounded-xl border border-slate-800/60">
             <BookOpen className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[11px] font-semibold text-gray-400 block uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-slate-500 block uppercase tracking-wider">
               တင်သွင်းထားသော စာအုပ်
             </span>
-            <span className="text-lg font-bold text-gray-800 font-mono">
+            <span className="text-lg font-black text-slate-200 font-mono">
               {myBooks.length}
             </span>
-            <span className="text-xs text-gray-500 font-sans ml-1">အုပ်</span>
+            <span className="text-xs text-slate-400 font-sans ml-1">အုပ်</span>
           </div>
         </div>
 
         {/* Metric 3 */}
-        <div className="p-5 bg-white rounded-2xl border border-gray-100 shadow-xs flex items-center gap-4">
-          <div className="p-3 bg-purple-50 text-purple-600 rounded-xl">
+        <div className="p-5 bg-slate-900 rounded-3xl border border-slate-800/80 shadow-md flex items-center gap-4">
+          <div className="p-3 bg-slate-950 text-indigo-400 rounded-xl border border-slate-800/60">
             <TrendingUp className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[11px] font-semibold text-gray-400 block uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-slate-500 block uppercase tracking-wider">
               ဝယ်ယူမှုအရေအတွက်
             </span>
-            <span className="text-lg font-bold text-gray-800 font-mono">
+            <span className="text-lg font-black text-slate-200 font-mono">
               {salesCount}
             </span>
-            <span className="text-xs text-gray-500 font-sans ml-1">ကြိမ်</span>
+            <span className="text-xs text-slate-400 font-sans ml-1">ကြိမ်</span>
           </div>
         </div>
 
         {/* Metric 4 */}
-        <div className="p-5 bg-white rounded-2xl border border-gray-100 shadow-xs flex items-center gap-4">
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-xl">
+        <div className="p-5 bg-slate-900 rounded-3xl border border-slate-800/80 shadow-md flex items-center gap-4">
+          <div className="p-3 bg-slate-950 text-indigo-400 rounded-xl border border-slate-800/60">
             <BarChart2 className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[11px] font-semibold text-gray-400 block uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-slate-500 block uppercase tracking-wider">
               ငှားရမ်းမှုအရေအတွက်
             </span>
-            <span className="text-lg font-bold text-gray-800 font-mono">
+            <span className="text-lg font-black text-slate-200 font-mono">
               {rentCount}
             </span>
-            <span className="text-xs text-gray-500 font-sans ml-1">ကြိမ်</span>
+            <span className="text-xs text-slate-400 font-sans ml-1">ကြိမ်</span>
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Upload Form Box (Col-12 -> Col-5) */}
-        <div className="lg:col-span-5 bg-white p-6 rounded-2xl border border-gray-100 shadow-xs h-fit space-y-4">
+        <div className="lg:col-span-5 bg-slate-900 p-6 rounded-3xl border border-slate-800/80 shadow-md h-fit space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-gray-800 flex items-center gap-2">
-              <Plus className="w-5 h-5 text-emerald-600" />
+            <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2 uppercase tracking-wide">
+              <Plus className="w-5 h-5 text-indigo-400" />
               စာအုပ်သစ် တင်သွင်းရန်
             </h3>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-            {error && <p className="p-2.5 text-red-700 bg-red-50 rounded border border-red-100 font-sans">{error}</p>}
-            {success && <p className="p-2.5 text-emerald-700 bg-emerald-50 rounded border border-emerald-100 font-sans">✓ စာအုပ်ကို အောင်မြင်စွာ တင်သွင်းပြီးပါပြီ။</p>}
+            {error && <p className="p-2.5 text-red-400 bg-red-950/20 rounded-lg border border-red-900/30 font-sans">{error}</p>}
+            {success && <p className="p-2.5 text-emerald-400 bg-emerald-950/20 rounded-lg border border-emerald-900/30 font-sans">✓ စာအုပ်ကို အောင်မြင်စွာ တင်သွင်းပြီးပါပြီ။</p>}
 
             {/* Title */}
             <div className="space-y-1">
-              <label className="font-semibold text-gray-500 block">စာအုပ်ခေါင်းစဉ်</label>
+              <label className="font-bold text-slate-400 block">စာအုပ်ခေါင်းစဉ်</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="စာအုပ်အမည် ဖြည့်ပါ"
-                className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
+                className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-slate-200 placeholder-slate-650 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
                 required
               />
             </div>
 
             {/* Author */}
             <div className="space-y-1">
-              <label className="font-semibold text-gray-500 block">ကလောင်အမည် / စာရေးဆရာ</label>
+              <label className="font-bold text-slate-400 block">ကလောင်အမည် / စာရေးဆရာ</label>
               <input
                 type="text"
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
                 placeholder="ရေးသားသူအမည် ဖြည့်ပါ"
-                className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
+                className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-slate-200 placeholder-slate-650 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
                 required
               />
             </div>
@@ -231,39 +231,39 @@ export default function SellerDashboard({ currentUser }: SellerDashboardProps) {
             {/* Category and Pages */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="font-semibold text-gray-500 block">အမျိုးအစား</label>
+                <label className="font-bold text-slate-400 block">အမျိုးအစား</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-emerald-500 bg-white"
+                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-slate-200 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
                 >
                   {categories.map((cat, i) => (
-                    <option key={i} value={cat}>{cat}</option>
+                    <option key={i} value={cat} className="bg-slate-900 text-slate-200">{cat}</option>
                   ))}
                 </select>
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-gray-500 block">စာမျက်နှာအရေအတွက်</label>
+                <label className="font-bold text-slate-400 block">စာမျက်နှာအရေအတွက်</label>
                 <input
                   type="number"
                   value={pages}
                   onChange={(e) => setPages(Number(e.target.value))}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
+                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-slate-200 placeholder-slate-650 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
                   required
                 />
               </div>
             </div>
 
             {/* Options */}
-            <div className="p-3 bg-gray-50 rounded-xl space-y-2 border border-gray-100">
+            <div className="p-3 bg-slate-950/60 rounded-2xl space-y-3 border border-slate-850">
               <div className="flex items-center justify-between">
-                <label className="font-bold text-gray-700 flex items-center gap-1.5">
+                <label className="font-bold text-slate-300 flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isForSale}
                     onChange={(e) => setIsForSale(e.target.checked)}
-                    className="w-4 h-4 text-emerald-600 focus:ring-emerald-500 border-gray-300 rounded"
+                    className="w-4 h-4 text-indigo-600 focus:ring-indigo-500/50 border-slate-800 bg-slate-950 rounded cursor-pointer"
                   />
                   ရောင်းချမည် (Sell)
                 </label>
@@ -274,20 +274,20 @@ export default function SellerDashboard({ currentUser }: SellerDashboardProps) {
                       value={price}
                       onChange={(e) => setPrice(Number(e.target.value))}
                       placeholder="စျေးနှုန်း"
-                      className="w-24 p-1.5 border border-gray-200 rounded-md text-right focus:outline-hidden"
+                      className="w-24 p-1.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-md text-right focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-xs"
                     />
-                    <span className="text-gray-500 font-semibold text-[10px]">ကျပ်</span>
+                    <span className="text-slate-500 font-bold text-[10px]">KS</span>
                   </div>
                 )}
               </div>
 
               <div className="flex items-center justify-between">
-                <label className="font-bold text-gray-700 flex items-center gap-1.5">
+                <label className="font-bold text-slate-300 flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isForRent}
                     onChange={(e) => setIsForRent(e.target.checked)}
-                    className="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    className="w-4 h-4 text-indigo-600 focus:ring-indigo-500/50 border-slate-800 bg-slate-950 rounded cursor-pointer"
                   />
                   ငှားရမ်းမည် (Rent)
                 </label>
@@ -298,9 +298,9 @@ export default function SellerDashboard({ currentUser }: SellerDashboardProps) {
                       value={rentPrice}
                       onChange={(e) => setRentPrice(Number(e.target.value))}
                       placeholder="၇ ရက်စျေးနှုန်း"
-                      className="w-24 p-1.5 border border-gray-200 rounded-md text-right focus:outline-hidden"
+                      className="w-24 p-1.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-md text-right focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-xs"
                     />
-                    <span className="text-gray-500 font-semibold text-[10px]">ကျပ်/ပတ်</span>
+                    <span className="text-slate-500 font-bold text-[10px]">KS/Wk</span>
                   </div>
                 )}
               </div>
@@ -308,13 +308,13 @@ export default function SellerDashboard({ currentUser }: SellerDashboardProps) {
 
             {/* Description */}
             <div className="space-y-1">
-              <label className="font-semibold text-gray-500 block">စာအုပ်အညွှန်း / ဖော်ပြချက်</label>
+              <label className="font-bold text-slate-400 block">စာအုပ်အညွှန်း / ဖော်ပြချက်</label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="စာအုပ်အကျဥ်းချုပ်ကို အသေးစိတ်ရေးပါ..."
                 rows={4}
-                className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
+                className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-slate-200 placeholder-slate-650 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
                 required
               />
             </div>
@@ -322,7 +322,7 @@ export default function SellerDashboard({ currentUser }: SellerDashboardProps) {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-2.5 text-center text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 rounded-lg shadow-xs transition-all cursor-pointer"
+              className="w-full py-2.5 text-center text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 disabled:opacity-50 rounded-lg shadow-sm transition-all cursor-pointer"
               id="submit-new-book-btn"
             >
               {isLoading ? 'တင်သွင်းနေပါသည်...' : 'စာအုပ်တင်မည်'}
@@ -331,46 +331,46 @@ export default function SellerDashboard({ currentUser }: SellerDashboardProps) {
         </div>
 
         {/* Uploaded Books List (Col-12 -> Col-7) */}
-        <div className="lg:col-span-7 bg-white p-6 rounded-2xl border border-gray-100 shadow-xs h-fit space-y-4">
-          <h3 className="text-base font-bold text-gray-800 flex items-center gap-2">
-            <Layers className="w-5 h-5 text-emerald-600" />
+        <div className="lg:col-span-7 bg-slate-900 p-6 rounded-3xl border border-slate-800/80 shadow-md h-fit space-y-4">
+          <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2 uppercase tracking-wide">
+            <Layers className="w-5 h-5 text-indigo-400" />
             သင် တင်သွင်းထားသော စာအုပ်များ ({myBooks.length})
           </h3>
 
           {myBooks.length === 0 ? (
-            <div className="text-center py-14 text-gray-400 font-sans space-y-2">
-              <p className="text-sm">တင်သွင်းထားသော စာအုပ် မရှိသေးပါ။</p>
-              <p className="text-xs text-gray-400">ဘယ်ဘက်ရှိ ဖောင်ကို အသုံးပြု၍ ပထမဆုံး စာအုပ်ကို စတင် တင်သွင်းလိုက်ပါ။</p>
+            <div className="text-center py-14 text-slate-500 font-sans space-y-2">
+              <p className="text-xs font-semibold text-slate-400">တင်သွင်းထားသော စာအုပ် မရှိသေးပါ။</p>
+              <p className="text-[11px] text-slate-650">ဘယ်ဘက်ရှိ ဖောင်ကို အသုံးပြု၍ ပထမဆုံး စာအုပ်ကို စတင် တင်သွင်းလိုက်ပါ။</p>
             </div>
           ) : (
-            <div className="space-y-3.5 divide-y divide-gray-50 max-h-[500px] overflow-y-auto pr-1">
+            <div className="space-y-3.5 divide-y divide-slate-800/80 max-h-[500px] overflow-y-auto pr-1 scrollbar-none">
               {myBooks.map((book) => (
-                <div key={book.id} className="pt-3.5 first:pt-0 flex gap-4 text-xs">
+                <div key={book.id} className="pt-3.5 first:pt-0 flex gap-4 text-xs items-center">
                   <img
                     src={book.cover_url}
                     alt={book.title}
                     referrerPolicy="no-referrer"
-                    className="w-12 h-16 rounded-md object-cover border border-gray-200 shrink-0"
+                    className="w-12 h-16 rounded-lg object-cover border border-slate-800/80 shrink-0 shadow-sm"
                   />
                   <div className="flex-1 min-w-0 space-y-1">
-                    <h4 className="font-bold text-gray-800 truncate">{book.title}</h4>
-                    <p className="text-gray-400 font-medium">ရေးသားသူ - {book.author}</p>
-                    <div className="flex items-center gap-2 text-[10px]">
-                      <span className="bg-emerald-50 text-emerald-800 font-semibold px-1.5 py-0.5 rounded">
+                    <h4 className="font-bold text-slate-200 truncate text-xs">{book.title}</h4>
+                    <p className="text-slate-500 font-semibold text-[11px]">ရေးသားသူ - {book.author}</p>
+                    <div className="flex items-center gap-2 text-[9px]">
+                      <span className="bg-indigo-950/50 text-indigo-400 font-bold px-1.5 py-0.5 rounded border border-indigo-900/10">
                         {book.category}
                       </span>
-                      <span className="text-gray-500 font-mono">{book.pages} မျက်နှာ</span>
+                      <span className="text-slate-600 font-mono font-medium">{book.pages} မျက်နှာ</span>
                     </div>
                   </div>
                   <div className="text-right space-y-1 shrink-0 font-mono">
                     {book.is_for_sale && (
-                      <div className="font-bold text-emerald-600">
-                        {book.price.toLocaleString()} ကျပ်
+                      <div className="font-bold text-indigo-400">
+                        {book.price.toLocaleString()} KS
                       </div>
                     )}
                     {book.is_for_rent && (
-                      <div className="text-gray-500 text-[10px]">
-                        ငှား: {book.rent_price.toLocaleString()} ကျပ်
+                      <div className="text-slate-500 text-[10px]">
+                        ငှား: {book.rent_price.toLocaleString()} KS
                       </div>
                     )}
                   </div>

@@ -113,17 +113,17 @@ export default function BookDetail({
   const rentPriceCalculated = book.rent_price * (rentDays / 7);
 
   return (
-    <div className="fixed inset-0 z-45 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div className="fixed inset-0 z-45 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden my-8"
+        className="relative w-full max-w-4xl bg-slate-900 border border-slate-800/80 text-slate-100 rounded-3xl shadow-2xl overflow-hidden my-8"
         id={`book-detail-${book.id}`}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-50 p-2 text-gray-500 hover:text-gray-800 bg-white/80 hover:bg-white rounded-full border border-gray-100 shadow-md transition-all cursor-pointer"
+          className="absolute top-4 right-4 z-50 p-2 text-slate-400 hover:text-slate-100 bg-slate-950/80 hover:bg-slate-950 rounded-full border border-slate-800/80 shadow-md transition-all cursor-pointer"
           id="detail-close-top-btn"
         >
           ✕
@@ -131,10 +131,10 @@ export default function BookDetail({
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-0">
           {/* Cover & Purchasing stage (Col-12 -> Col-5) */}
-          <div className="md:col-span-5 bg-gray-50 p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 flex flex-col justify-between">
+          <div className="md:col-span-5 bg-slate-950/50 p-6 md:p-8 border-b md:border-b-0 md:border-r border-slate-800/80 flex flex-col justify-between">
             <div className="space-y-6">
               {/* Cover Art Container */}
-              <div className="relative aspect-3/4 max-w-[260px] mx-auto rounded-xl shadow-lg border border-gray-200 overflow-hidden bg-white">
+              <div className="relative aspect-3/4 max-w-[260px] mx-auto rounded-2xl shadow-lg border border-slate-800/80 overflow-hidden bg-slate-900">
                 <img
                   src={book.cover_url}
                   alt={book.title}
@@ -146,14 +146,14 @@ export default function BookDetail({
               {/* Status and Action Panel */}
               <div className="space-y-4">
                 {error && (
-                  <div className="flex items-start gap-2 p-3 text-xs text-red-700 bg-red-50 rounded-lg border border-red-100 leading-normal">
+                  <div className="flex items-start gap-2 p-3 text-xs text-red-400 bg-red-950/20 rounded-lg border border-red-900/30 leading-normal">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{error}</span>
                   </div>
                 )}
 
                 {successMsg && (
-                  <div className="flex items-start gap-2 p-3 text-xs text-emerald-700 bg-emerald-50 rounded-lg border border-emerald-100 leading-normal">
+                  <div className="flex items-start gap-2 p-3 text-xs text-emerald-400 bg-emerald-950/20 rounded-lg border border-emerald-900/30 leading-normal">
                     <Check className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{successMsg}</span>
                   </div>
@@ -162,7 +162,7 @@ export default function BookDetail({
                 {canRead ? (
                   <button
                     onClick={() => onOpenReader(book)}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer text-sm"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-xl shadow-md hover:shadow-indigo-500/10 transition-all cursor-pointer text-sm"
                     id="open-reader-btn"
                   >
                     <BookOpen className="w-5 h-5" />
@@ -175,20 +175,20 @@ export default function BookDetail({
                       <button
                         onClick={handleBuy}
                         disabled={isLoading}
-                        className="w-full flex items-center justify-center gap-2.5 py-3 px-4 font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer text-sm"
+                        className="w-full flex items-center justify-center gap-2.5 py-3 px-4 font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-xl shadow-md hover:shadow-indigo-500/10 transition-all cursor-pointer text-sm"
                         id="buy-book-btn"
                       >
                         <ShoppingBag className="w-4 h-4" />
-                        စာအုပ်ဝယ်ယူမည် - {book.price.toLocaleString()} ကျပ်
+                        စာအုပ်ဝယ်ယူမည် - {book.price.toLocaleString()} KS
                       </button>
                     )}
 
                     {/* Rent Option */}
                     {book.is_for_rent && (
-                      <div className="p-4 bg-blue-50/50 rounded-xl border border-blue-100 space-y-3">
-                        <div className="flex items-center justify-between text-xs text-blue-800 font-semibold">
+                      <div className="p-4 bg-indigo-950/10 rounded-2xl border border-indigo-900/20 space-y-3">
+                        <div className="flex items-center justify-between text-xs text-indigo-300 font-semibold">
                           <span>ငှားရမ်းဖတ်ရှုမည်</span>
-                          <span className="font-mono text-sm">{rentPriceCalculated.toLocaleString()} ကျပ်</span>
+                          <span className="font-mono text-sm">{rentPriceCalculated.toLocaleString()} KS</span>
                         </div>
                         
                         {/* Day Selector */}
@@ -200,8 +200,8 @@ export default function BookDetail({
                               onClick={() => setRentDays(days)}
                               className={`py-1.5 px-2 rounded-lg text-xs font-bold border transition-all ${
                                 rentDays === days
-                                  ? 'bg-blue-600 border-blue-600 text-white shadow-xs'
-                                  : 'bg-white border-blue-200 text-blue-600 hover:bg-blue-50/50'
+                                  ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs'
+                                  : 'bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-900'
                               }`}
                               id={`rent-days-${days}`}
                             >
@@ -213,7 +213,7 @@ export default function BookDetail({
                         <button
                           onClick={handleRent}
                           disabled={isLoading}
-                          className="w-full flex items-center justify-center gap-2.5 py-2 px-4 font-bold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg shadow-sm transition-all cursor-pointer text-xs"
+                          className="w-full flex items-center justify-center gap-2.5 py-2 px-4 font-bold text-white bg-indigo-650 hover:bg-indigo-700 disabled:opacity-50 rounded-lg shadow-sm transition-all cursor-pointer text-xs"
                           id="rent-book-btn"
                         >
                           <Clock className="w-4 h-4" />
@@ -227,47 +227,47 @@ export default function BookDetail({
             </div>
 
             {/* Micro Details info */}
-            <div className="mt-6 pt-4 border-t border-gray-100 text-center">
-              <span className="text-[11px] text-gray-400">
-                စာအုပ်တင်ဆက်သူ: <span className="font-semibold text-gray-600">{book.owner_name}</span>
+            <div className="mt-6 pt-4 border-t border-slate-800/80 text-center">
+              <span className="text-[11px] text-slate-500">
+                စာအုပ်တင်ဆက်သူ: <span className="font-semibold text-slate-400">{book.owner_name}</span>
               </span>
             </div>
           </div>
 
           {/* Book summaries, specifications, reviews (Col-12 -> Col-7) */}
-          <div className="md:col-span-7 p-6 md:p-8 flex flex-col justify-between max-h-[85vh] overflow-y-auto">
+          <div className="md:col-span-7 p-6 md:p-8 flex flex-col justify-between max-h-[85vh] overflow-y-auto scrollbar-none">
             <div className="space-y-6">
               {/* Category, Title, Author */}
-              <div className="space-y-1.5">
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full uppercase tracking-wider">
+              <div className="space-y-2">
+                <span className="inline-block text-[10px] font-bold text-indigo-400 bg-indigo-950/50 border border-indigo-900/30 px-2.5 py-1 rounded-full uppercase tracking-wider">
                   {book.category}
                 </span>
-                <h2 className="text-xl md:text-2xl font-bold text-gray-800 leading-snug pt-1">
+                <h2 className="text-xl md:text-2xl font-black text-slate-100 leading-snug pt-1">
                   {book.title}
                 </h2>
-                <p className="text-sm text-gray-500 font-medium">
-                  ရေးသားသူ: <span className="text-gray-700">{book.author}</span>
+                <p className="text-xs text-slate-400 font-medium">
+                  ရေးသားသူ: <span className="text-slate-200 font-semibold">{book.author}</span>
                 </p>
               </div>
 
               {/* Book Metrics */}
-              <div className="grid grid-cols-3 gap-2 p-3 bg-gray-50 rounded-xl text-center">
+              <div className="grid grid-cols-3 gap-2 p-3 bg-slate-950 border border-slate-850 rounded-2xl text-center">
                 <div className="space-y-0.5">
-                  <span className="text-[10px] text-gray-400 font-medium block">အဆင့်သတ်မှတ်ချက်</span>
-                  <span className="text-sm font-bold text-gray-700 flex items-center justify-center gap-1">
+                  <span className="text-[10px] text-slate-500 font-medium block">အဆင့်သတ်မှတ်ချက်</span>
+                  <span className="text-sm font-bold text-slate-200 flex items-center justify-center gap-1">
                     <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
                     {book.rating}
                   </span>
                 </div>
-                <div className="space-y-0.5 border-x border-gray-200">
-                  <span className="text-[10px] text-gray-400 font-medium block">စာမျက်နှာ</span>
-                  <span className="text-sm font-bold text-gray-700 font-mono">
+                <div className="space-y-0.5 border-x border-slate-850">
+                  <span className="text-[10px] text-slate-500 font-medium block">စာမျက်နှာ</span>
+                  <span className="text-sm font-bold text-slate-200 font-mono">
                     {book.pages}
                   </span>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[10px] text-gray-400 font-medium block">အမျိုးအစား</span>
-                  <span className="text-xs font-bold text-emerald-800 truncate block px-1">
+                  <span className="text-[10px] text-slate-500 font-medium block">အမျိုးအစား</span>
+                  <span className="text-xs font-bold text-indigo-400 truncate block px-1">
                     {book.category}
                   </span>
                 </div>
@@ -275,25 +275,25 @@ export default function BookDetail({
 
               {/* Synopsis Description */}
               <div className="space-y-2">
-                <h4 className="text-sm font-bold text-gray-800">စာအုပ်အကျဉ်းဖော်ပြချက်</h4>
-                <p className="text-sm text-gray-600 leading-relaxed font-sans text-justify">
+                <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">စာအုပ်အကျဉ်းဖော်ပြချက်</h4>
+                <p className="text-xs text-slate-300 leading-relaxed font-sans text-justify bg-slate-950/20 p-4 border border-slate-850 rounded-2xl">
                   {book.description}
                 </p>
               </div>
 
-              <hr className="border-gray-100" />
+              <hr className="border-slate-800" />
 
               {/* Reviews Block */}
               <div className="space-y-4">
-                <h4 className="text-sm font-bold text-gray-800">
+                <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
                   စာဖတ်သူများ၏ သုံးသပ်ချက်များ ({reviews.length})
                 </h4>
 
                 {/* Submit review if logged in */}
                 {currentUser ? (
-                  <form onSubmit={handleSubmitReview} className="space-y-3 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                  <form onSubmit={handleSubmitReview} className="space-y-3 p-4 bg-slate-950/50 rounded-2xl border border-slate-850">
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-bold text-gray-600">သင့်အကဲဖြတ်ချက်:</span>
+                      <span className="text-xs font-bold text-slate-400">သင့်အကဲဖြတ်ချက်:</span>
                       <div className="flex gap-1">
                         {[1, 2, 3, 4, 5].map((star) => (
                           <button
@@ -305,7 +305,7 @@ export default function BookDetail({
                           >
                             <Star
                               className={`w-5 h-5 ${
-                                star <= ratingInput ? 'text-amber-400 fill-amber-400' : 'text-gray-300'
+                                star <= ratingInput ? 'text-amber-400 fill-amber-400' : 'text-slate-700'
                               }`}
                             />
                           </button>
@@ -319,14 +319,14 @@ export default function BookDetail({
                         value={commentInput}
                         onChange={(e) => setCommentInput(e.target.value)}
                         placeholder="စာအုပ်အတွက် သုံးသပ်ချက် တစ်ကြောင်းရေးပါ..."
-                        className="w-full pr-10 pl-3 py-2 text-sm bg-white border border-gray-200 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
+                        className="w-full pr-10 pl-3 py-2 text-xs bg-slate-950 border border-slate-800 rounded-lg text-slate-200 placeholder-slate-600 focus:outline-hidden focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
                         required
                         id="review-comment-input"
                       />
                       <button
                         type="submit"
                         disabled={isSubmittingReview || !commentInput.trim()}
-                        className="absolute right-1.5 top-1.5 p-1 text-emerald-600 hover:text-emerald-800 disabled:opacity-30 cursor-pointer"
+                        className="absolute right-1.5 top-1.5 p-1 text-indigo-400 hover:text-indigo-300 disabled:opacity-30 cursor-pointer"
                         id="submit-review-btn"
                       >
                         <Send className="w-4 h-4" />
@@ -334,38 +334,38 @@ export default function BookDetail({
                     </div>
                   </form>
                 ) : (
-                  <div className="p-3 bg-amber-50/50 rounded-lg border border-amber-100 flex items-center gap-2 text-xs text-amber-800">
+                  <div className="p-3 bg-amber-950/20 rounded-lg border border-amber-900/30 flex items-center gap-2 text-xs text-amber-400">
                     <ShieldAlert className="w-4 h-4 shrink-0" />
                     <span>သုံးသပ်ချက်ရေးသားရန် အကောင့်ဝင်ရောက်ပေးပါ။</span>
                   </div>
                 )}
 
                 {/* Review lists */}
-                <div className="space-y-3 divide-y divide-gray-50 max-h-48 overflow-y-auto pr-1">
+                <div className="space-y-3 divide-y divide-slate-800/80 max-h-48 overflow-y-auto pr-1 scrollbar-none">
                   {reviews.length === 0 ? (
-                    <p className="text-xs text-gray-400 italic py-2">
+                    <p className="text-xs text-slate-500 italic py-2">
                       သုံးသပ်ချက် မရှိသေးပါ။ ပထမဆုံး သုံးသပ်သူဖြစ်ပါစေ။
                     </p>
                   ) : (
                     reviews.map((rev) => (
                       <div key={rev.id} className="pt-3 first:pt-0 space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-gray-700">{rev.user_name}</span>
+                          <span className="text-xs font-bold text-slate-200">{rev.user_name}</span>
                           <div className="flex items-center gap-0.5">
                             {[1, 2, 3, 4, 5].map((star) => (
                               <Star
                                 key={star}
                                 className={`w-3 h-3 ${
-                                  star <= rev.rating ? 'text-amber-400 fill-amber-400' : 'text-gray-200'
+                                  star <= rev.rating ? 'text-amber-400 fill-amber-400' : 'text-slate-800'
                                 }`}
                               />
                             ))}
                           </div>
                         </div>
-                        <p className="text-xs text-gray-600 leading-normal font-sans">
+                        <p className="text-xs text-slate-400 leading-normal font-sans">
                           {rev.comment}
                         </p>
-                        <span className="text-[10px] text-gray-400 block font-mono">
+                        <span className="text-[10px] text-slate-650 block font-mono">
                           {new Date(rev.created_at).toLocaleDateString()}
                         </span>
                       </div>
