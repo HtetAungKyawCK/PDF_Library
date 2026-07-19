@@ -1,0 +1,6 @@
+{
+  "name": "PDF Library",
+  "description": "စာအုပ်များဖတ်ရန်၊ ငှားရန်၊ ရောင်းရန်နှင့် ဝယ်ရန်အတွက် Supabase အခြေပြု PDF Library Website",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
